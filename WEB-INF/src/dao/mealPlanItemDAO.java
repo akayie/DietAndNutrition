@@ -5,7 +5,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import model.users;
 import model.mealPlanItem;
+
 import util.DBConnection;
 
 public class mealPlanItemDAO {
@@ -17,15 +19,17 @@ public class mealPlanItemDAO {
         boolean flag = false;
         try {
             com = DBConnection.getConnection();
-            String sql = "INSERT INTO energy_foods(name, calories, protein, carbs, fat, description, image_path) VALUES (?, ?, ?, ?,?,?,?)";
+            String sql = "INSERT INTO meal_plan_items(disease_id,energy_food_id,bodybuilding_food_id,protective_food_id,note,meal_time) VALUES (?,?,?,?,?,?)";
             ps = com.prepareStatement(sql);
-            ps.setString(1, mea.getName());
-            ps.setDouble(2,mea.getCalories());
-            ps.setDouble(3,mea.getProtein());
-            ps.setDouble(4, mea.getCarbs());
-            ps.setDouble(5, mea.getFat());
-            ps.setString(6,mea.getDescription());
-            ps.setString(7,mea.getImage_path());
+            ps.setInt(1, mea.getDisease_id());
+            ps.setInt(2, mea.getEnergyFood_id());
+            ps.setInt(3, mea.getBodyBuildingFood_id());
+            ps.setInt(4, mea.getProtectiveFood_id());
+            ps.setString(5, mea.getNote());
+            ps.setString(6, mea.getMeal_time());
+            
+
+            
             int row = ps.executeUpdate();
             flag = row > 0;
         } catch (Exception e) {
@@ -34,52 +38,50 @@ public class mealPlanItemDAO {
         return flag;
     }
 
-    public mealPlanItem getEnergyFood(String id) {
+    public mealPlanItem getmealplanitems(String id) {
     	mealPlanItem mea = null;
         try {
             com = DBConnection.getConnection();
-            System.out.println("ID in GET food" +id);
-            String sql = "SELECT * FROM energy_foods WHERE id = ?";
+            String sql = "SELECT * FROM meal_plan_items where id="+id;
             ps = com.prepareStatement(sql);
-            ps.setString(1, id);
             rs = ps.executeQuery();
             if (rs.next()) {
             	mea = new mealPlanItem();
             	mea.setId(rs.getInt("id"));
-            	mea.setName(rs.getString("name"));
-            	mea.setCalories(rs.getDouble("calories"));
-            	mea.setProtein(rs.getDouble("protein"));
-            	mea.setCarbs(rs.getDouble("carbs"));
-            	mea.setFat(rs.getDouble("fat"));
-            	mea.setDescription(rs.getString("description"));
-            	mea.setImage_path(rs.getString("image_path"));
+            	mea.setDisease_id(rs.getInt("disease_id"));
+            	mea.setEnergyFood_id(rs.getInt("energy_food_id"));
+            	mea.setBodyBuildingFood_id(rs.getInt("bodybuilding_food_id"));
+            	mea.setProtectiveFood_id(rs.getInt("protective_food_id"));
+            	mea.setNote(rs.getString("note"));
+            	mea.setMeal_time(rs.getString("meal_time"));
+            	
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        System.out.println("New FOOD " +mea.getCalories());
-
         return mea;
     }
+	mealPlanItem mea;
 
     public ArrayList<mealPlanItem> get() {
         ArrayList<mealPlanItem> list = new ArrayList<>();
         try {
             com = DBConnection.getConnection();
-            String sql = "SELECT * FROM energy_foods";
+            String sql = "SELECT * FROM Meal_Plan_Items";
             ps = com.prepareStatement(sql);
             rs = ps.executeQuery();
+
             while (rs.next()) {
-            	mealPlanItem mea = new mealPlanItem();
+            	mea= new mealPlanItem();
+
             	mea.setId(rs.getInt("id"));
-            	mea.setName(rs.getString("name"));
-            	mea.setCalories(rs.getDouble("calories"));
-            	mea.setProtein(rs.getDouble("protein"));
-            	mea.setCarbs(rs.getDouble("carbs"));
-            	mea.setFat(rs.getDouble("fat"));
-            	mea.setDescription(rs.getString("description"));
-            	mea.setImage_path(rs.getString("image_path"));
-            
+            	mea.setDisease_id(rs.getInt("disease_id"));
+            	mea.setEnergyFood_id(rs.getInt("energy_food_id"));
+            	mea.setBodyBuildingFood_id(rs.getInt("bodybuilding_food_id"));
+            	mea.setProtectiveFood_id(rs.getInt("protective_food_id"));
+            	mea.setNote(rs.getString("note"));
+            	mea.setMeal_time(rs.getString("meal_time"));
+
                 list.add(mea);
             }
         } catch (Exception e) {
@@ -99,44 +101,45 @@ public class mealPlanItemDAO {
         }
     }
  //For Edit Method
-    public boolean edit(mealPlanItem mea) {
-        boolean flag = false;
-        try {
-            com = DBConnection.getConnection();
-            String sql = "UPDATE energy_foods SET name=?, calories=?, protein=?, carbs=?, fat=?, description=?, image_path=? WHERE id=?";
-            ps = com.prepareStatement(sql);
-            ps.setString(1, mea.getName());
-            ps.setDouble(2, mea.getCalories());
-            ps.setDouble(3, mea.getProtein());
-            ps.setDouble(4, mea.getCarbs());
-            ps.setDouble(5, mea.getFat());
-            ps.setString(6, mea.getDescription());
-            ps.setString(7, mea.getImage_path());
-            ps.setInt(8, mea.getId()); // better to use setInt instead of string concat
-            int row = ps.executeUpdate();
-            flag = row > 0;
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
-            closeResources(); // Always close connections
-        }
-        return flag;
-    }
-
+	public boolean edit(mealPlanItem mea) {
+		// TODO Auto-generated method stub
+		 boolean flag = false;
+	        try {
+	            com = DBConnection.getConnection();
+	            System.out.println("Database connection in edit Method");
+	            String sql = "Update meal_plan_items set disease_id=?, energy_food_id=?, bodybuilding_food_id=?, protective_food_id=?, note=?, meal_time=?  where id=?";
+	            ps = com.prepareStatement(sql);
+	            ps.setInt(1, mea.getDisease_id());
+	            ps.setInt(2, mea.getEnergyFood_id());
+	            ps.setInt(3, mea.getBodyBuildingFood_id());
+	            ps.setInt(4, mea.getProtectiveFood_id());
+	            ps.setString(5, mea.getNote());
+	            ps.setString(6, mea.getMeal_time());
+	            ps.setInt(7, mea.getId()); //+"" string pyaung ///  ps.setString(4, String.valueOf(stu.getId()));
+	            int row = ps.executeUpdate();
+	            flag = row > 0;
+	        } catch (Exception e) {
+	            e.printStackTrace(); // Log the error properly
+	        } 
+	        return flag;
+		
+	}
 //	FOr Delete Method
-    public boolean delete(String id) {
-        boolean flag = false;
-        try (Connection com = DBConnection.getConnection();
-             PreparedStatement ps = com.prepareStatement("DELETE FROM energy_foods WHERE id=?")) {
-            
-            ps.setInt(1, Integer.parseInt(id));
-            int row = ps.executeUpdate();
-            flag = row > 0;
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return flag;
-    }
-
-
+ 	public boolean delete(String id) {
+		// TODO Auto-generated method stub
+ 		 boolean flag = false;
+	        try {
+	            com = DBConnection.getConnection();
+	            System.out.println("Database connection in delete Method");
+	            String sql = "Delete From meal_plan_items where id=?";
+	            ps = com.prepareStatement(sql);
+	            ps.setString(1,id); //+"" string pyaung ///  ps.setString(4, String.valueOf(stu.getId()));
+	            int row = ps.executeUpdate();
+	            if(row>0)flag=true;
+	        } catch (Exception e) {
+	            e.printStackTrace(); // Log the error properly
+	        } 
+	        return flag;
+	}
+ 	
 }

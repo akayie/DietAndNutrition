@@ -1,313 +1,368 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ page import="java.util.*, model.*" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@ page import="java.util.*, model.*,dao.*"%>
+
 
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NutriTrack | Diet & Nutrition Companion</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriTrack | Diet & Nutrition Companion</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import
+	url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap')
+	;
 
-        .card {
-            background: #7ed0f3;
-            padding: 40px;
-            border-radius: 20px;
-            width: 380px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-        }
+.card {
+	background: #7ed0f3;
+	padding: 40px;
+	border-radius: 20px;
+	width: 380px;
+	box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+	transition: all 0.3s ease;
+}
 
-        h2 {
-            text-align: center;
-            margin-bottom: 25px;
-            font-size: 26px;
-            font-weight: bold;
-            color: #001f3f;
-        }
+h2 {
+	text-align: center;
+	margin-bottom: 25px;
+	font-size: 26px;
+	font-weight: bold;
+	color: #001f3f;
+}
 
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 14px;
-            color: #222;
-        }
+label {
+	display: block;
+	margin-bottom: 5px;
+	font-size: 14px;
+	color: #222;
+}
 
-        input,
-        select {
-            width: 100%;
-            border: none;
-            border-bottom: 2px solid #333;
-            background: transparent;
-            padding: 10px;
-            margin-bottom: 18px;
-            font-size: 14px;
-        }
+input, select {
+	width: 100%;
+	border: none;
+	border-bottom: 2px solid #333;
+	background: transparent;
+	padding: 10px;
+	margin-bottom: 18px;
+	font-size: 14px;
+}
 
-        .options {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            margin-bottom: 20px;
-        }
+.options {
+	display: flex;
+	justify-content: space-between;
+	font-size: 13px;
+	margin-bottom: 20px;
+}
 
-        .options label {
-            display: flex;
-            align-items: center;
-        }
+.options label {
+	display: flex;
+	align-items: center;
+}
 
-        .options a {
-            text-decoration: none;
-            color: #001f3f;
-        }
+.options a {
+	text-decoration: none;
+	color: #001f3f;
+}
 
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #001f3f;
-            color: white;
-            font-size: 15px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 5px;
-        }
+button {
+	width: 100%;
+	padding: 12px;
+	background: #001f3f;
+	color: white;
+	font-size: 15px;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	margin-top: 5px;
+}
 
-        button:hover {
-            background: #003366;
-        }
+button:hover {
+	background: #003366;
+}
 
-        .switch {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 14px;
-        }
+.switch {
+	text-align: center;
+	margin-top: 20px;
+	font-size: 14px;
+}
 
-        .switch a {
-            color: #001f3f;
-            font-weight: bold;
-            text-decoration: none;
-            cursor: pointer;
-        }
+.switch a {
+	color: #001f3f;
+	font-weight: bold;
+	text-decoration: none;
+	cursor: pointer;
+}
 
-        .hidden {
-            display: none;
-        }
+.hidden {
+	display: none;
+}
 
-        :root {
-            --primary-green: #38b2ac;
-            --secondary-green: #48bb78;
-            --light-green: #c6f6d5;
-            --dark-green: #2c7a7b;
-        }
+:root {
+	--primary-green: #38b2ac;
+	--secondary-green: #48bb78;
+	--light-green: #c6f6d5;
+	--dark-green: #2c7a7b;
+}
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #1ccd51;
-            color: #1a202c;
-        }
-        
-        .form-container {
-            background: linear-gradient(to right, #ebf4ed, #54b6e7);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
+body {
+	font-family: 'Poppins', sans-serif;
+	background-color: #1ccd51;
+	color: #1a202c;
+}
 
-        .form-container:hover {
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-        }
+.form-container {
+	background: linear-gradient(to right, #ebf4ed, #54b6e7);
+	backdrop-filter: blur(10px);
+	border-radius: 20px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+	overflow: hidden;
+	transition: all 0.3s ease;
+}
 
-        .form-tab {
-            transition: all 0.3s ease;
-        }
+.form-container:hover {
+	box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
 
-        .form-tab.active {
-            background-color: var(--primary-green);
-            color: white;
-        }
+.form-tab {
+	transition: all 0.3s ease;
+}
 
-        .nutri-icon {
-            width: 120px;
-            margin: 0 auto;
-        }
+.form-tab.active {
+	background-color: var(--primary-green);
+	color: white;
+}
 
-        input:focus {
-            border-color: var(--primary-green) !important;
-            box-shadow: 0 0 0 1px var(--primary-green) !important;
-        }
+.nutri-icon {
+	width: 120px;
+	margin: 0 auto;
+}
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
-            transition: all 0.3s ease;
-        }
+input:focus {
+	border-color: var(--primary-green) !important;
+	box-shadow: 0 0 0 1px var(--primary-green) !important;
+}
 
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(56, 178, 172, 0.4);
-        }
+.btn-primary {
+	background: linear-gradient(135deg, var(--primary-green),
+		var(--secondary-green));
+	transition: all 0.3s ease;
+}
 
-        .nutrition-facts {
-            background-color: rgba(56, 178, 172, 0.1);
-            border-left: 4px solid var(--primary-green);
-        }
+.btn-primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 5px 15px rgba(56, 178, 172, 0.4);
+}
 
-        #fruit-animation {
-            position: absolute;
-            pointer-events: none;
-        }
-    </style>
+.nutrition-facts {
+	background-color: rgba(56, 178, 172, 0.1);
+	border-left: 4px solid var(--primary-green);
+}
+
+#fruit-animation {
+	position: absolute;
+	pointer-events: none;
+}
+</style>
 </head>
 
 <body class="min-h-screen flex items-center justify-center p-4">
-    <div id="fruit-animation"></div>
+	<div id="fruit-animation"></div>
 
-    <div class="form-container w-full max-w-xl mx-auto p-8 relative z-10">
-        <!-- Logo and Title -->
-        <div class="text-center mb-8">
-            <div class="nutri-icon mb-4">
-                <img src="${pageContext.request.contextPath}/logoLogin.png"
-                     alt="Nutrition app logo" class="mx-auto w-24" />
-            </div>
-            <h1 class="text-3xl font-bold text-gray-800">NutriTrack</h1>
-            <p class="text-gray-600 mt-2">Your Personalized Diet & Nutrition Companion</p>
-        </div>
+	<div class="form-container w-full max-w-xl mx-auto p-8 relative z-10">
+		<!-- Logo and Title -->
+		<div class="text-center mb-8">
+			<div class="nutri-icon mb-4">
+				<img src="${pageContext.request.contextPath}/logoLogin.png"
+					alt="Nutrition app logo" class="mx-auto w-24" />
+			</div>
+			<h1 class="text-3xl font-bold text-gray-800">NutriTrack</h1>
+			<p class="text-gray-600 mt-2">Your Personalized Diet & Nutrition
+				Companion</p>
+		</div>
 
-        <!-- Login Form -->
-       
-        <form id="loginForm" action="${pageContext.request.contextPath}/UserController" method="post" class="space-y-6">
-            <div class="px-5">
-                <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                <input type="email" id="login-email" name="email" required placeholder="your@email.com"
-                       class="w-full px-4 py-2 border-b-2 border-gray-400 focus:outline-none">
-            </div>
+		<!-- Login Form -->
 
-            <div class="px-5">
-                <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                <input type="password" id="login-password" name="password" required placeholder="••••••••"
-                       class="w-full px-4 py-2 border-b-2 border-gray-400 focus:outline-none">
-            </div>
+		<form id="loginForm"
+			action="${pageContext.request.contextPath}/UserController"
+			method="post" class="space-y-6">
+			<input type="hidden" name="id" value="${user.id}">
 
-            <div class="flex items-center justify-between px-5">
-                <div class="flex items-center">
-                    <input id="remember-me" type="checkbox" name="remember" class="mr-2">
-                    <label for="remember-me">Remember me</label>
-                </div>
-                <a href="#" class="text-green-600 hover:text-green-700">Forgot password?</a>
-            </div>
+			<div class="px-5">
+				<label for="login-email"
+					class="block text-sm font-medium text-gray-700 mb-1">Email
+					Address</label> <input type="email" id="login-email" name="email" required
+					placeholder="your@email.com"
+					class="w-full px-4 py-2 border-b-2 border-gray-400 focus:outline-none"
+					value="${user.email}">
+			</div>
 
-            <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
-                Login
-            </button>
+			<div class="px-5">
+				<label for="login-password"
+					class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+				<input type="password" id="login-password" name="password" required
+					placeholder="••••••••"
+					class="w-full px-4 py-2 border-b-2 border-gray-400 focus:outline-none"
+					value="${user.password}">
+			</div>
 
-            <div class="switch">
-                Don't have an account? <a href="javascript:void(0);" onclick="showRegister()">Register</a>
-            </div>
-        </form>
+			<div class="flex items-center justify-between px-5">
+				<div class="flex items-center">
+					<input id="remember-me" type="checkbox" name="remember"
+						class="mr-2"> <label for="remember-me">Remember
+						me</label>
+				</div>
+				<a href="#" class="text-green-600 hover:text-green-700">Forgot
+					password?</a>
+			</div>
 
-        <!-- Register Form -->
-        <form id="registerForm" action="${pageContext.request.contextPath}/UserController" method="post" class="space-y-6 hidden">
-            <div class="grid grid-cols-2 gap-4">
-                <div class="px-3">
-                    <label for="userName" class="block text-sm font-medium text-gray-700 mb-1">User Name</label>
-                    <input type="text" id="userName" name="username" required placeholder="Your name..."
-                           class="w-full px-4 py-1 rounded-lg border border-gray-300">
-                </div>
-                <div class="px-3">
-                    <label for="role" class="block text-sm font-medium text-gray-700 mb-1">Role</label>
-                    <input type="text" id="role" name="role" required placeholder="admin"
-                           class="w-full px-4 py-1 rounded-lg border border-gray-300">
-                </div>
-            </div>
+			<button type="submit"
+				class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+				Login</button>
 
-            <div class="grid grid-cols-2 gap-4">
-                <div class="px-3">
-                    <label for="register-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                    <input type="email" id="register-email" name="email" required placeholder="your@email.com"
-                           class="w-full px-4 py-1 rounded-lg border border-gray-300">
-                </div>
-                <div class="px-3">
-                    <label for="register-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                    <input type="password" id="register-password" name="password" required placeholder="••••••••"
-                           class="w-full px-4 py-1 rounded-lg border border-gray-300">
-                </div>
-            </div>
+			<div class="switch">
+				Don't have an account? <a href="javascript:void(0);"
+					onclick="showRegister()">Register</a>
+			</div>
+		</form>
 
-            <div class="grid grid-cols-2 gap-4">
-                <div class="px-3">
-                    <label for="age" class="block text-sm font-medium text-gray-700 mb-1">Age:</label>
-                    <input type="number" id="age" name="age" required
-                           class="w-full px-4 py-1 rounded-lg border border-gray-300">
-                </div>
-                <div class="px-3">
-                    <label for="gender" class="block text-sm font-medium text-gray-700 mb-1">Gender:</label>
-                    <select id="gender" name="gender" required
-                            class="w-full px-4 py-1 rounded-lg border border-gray-300">
-                        <option value="">Select Gender</option>
-                        <option value="male">Male</option>
-                        <option value="female">Female</option>
-                    </select>
-                </div>
-            </div>
+		<!-- Register Form -->
+		<form id="registerForm"
+			action="${pageContext.request.contextPath}/UserController"
+			method="post" class="space-y-6 hidden">
+			<div class="grid grid-cols-2 gap-4" class="px-3">
 
-            <div class="grid grid-cols-2 gap-4">
-                <div class="px-3">
-                    <label for="height">Height:</label>
-                    <input type="number" id="height" name="height" required
-                           class="w-full px-4 py-1 rounded-lg border border-gray-300">
-                </div>
-                <div class="px-3">
-                    <label for="weight">Weight</label>
-                    <input type="number" id="weight" name="weight" required
-                           class="w-full px-4 py-1 rounded-lg border border-gray-300">
-                </div>
-            </div>
+				<label for="name"
+					class="block text-sm font-medium text-gray-700 mb-1">User
+					Name</label> <input type="text" id="name" name="name" required
+					placeholder="Your name..."
+					class="w-full px-4 py-1 rounded-lg border border-gray-300"
+					value="${user.name}">
 
-            <div class="grid grid-cols-2 gap-4">
-                <div class="px-3">
-                    <label for="preference" class="block text-sm font-medium text-gray-700 mb-1">Preference:</label>
-                    <select id="preference" name="preference" required
-                            class="w-full px-4 py-1 rounded-lg border border-gray-300">
-                        <option value="">Select Preference</option>
-                        <option value="loseweight">Lose Weight</option>
-                        <option value="gainweight">Gain Weight</option>
-                    </select>
-                </div>
-                
-                <div class="px-3">
-                      <label for="disease">Disease:</label>
-        <select id="disease" name="disease" required>
-            <option value="">Select Disease</option>
-            <c:forEach var="u" items="${userList}">
-                <option value="${u.id}"><c:out value="${u.name}"/></option>
-            </c:forEach>
-        </select>
-                </div>
-            </div>
+			<label for="goals"
+					class="block text-sm font-medium text-gray-700 mb-1">
+					Goals</label> <input type="number" id="goals"
+						name="goals" required
+						class="w-full px-4 py-1 rounded-lg border border-gray-300"
+						value="${user.goals}">
 
-            <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
-                Register
-            </button>
+			</div>
 
-            <div class="switch">
-                Already have an account? <a href="javascript:void(0);" onclick="showLogin()">Login</a>
-            </div>
-        </form>
-    </div>
+			<div class="grid grid-cols-2 gap-4">
+				<div class="px-3">
+					<label for="register-email"
+						class="block text-sm font-medium text-gray-700 mb-1">Email
+						Address</label> <input type="email" id="register-email" name="email"
+						required placeholder="your@email.com"
+						class="w-full px-4 py-1 rounded-lg border border-gray-300"
+						value="${user.email}">
+				</div>
+				<div class="px-3">
+					<label for="register-password"
+						class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+					<input type="password" id="register-password" name="password"
+						required placeholder="••••••••"
+						class="w-full px-4 py-1 rounded-lg border border-gray-300"
+						value="${user.password}">
+				</div>
+			</div>
 
-    <!-- Background Image -->
-    <div class="fixed -z-10 inset-0 overflow-hidden">
-        <img src="${pageContext.request.contextPath}/loginbg.png"
-             alt="Background" class="w-full h-full object-cover" />
-    </div>
+			<div class="grid grid-cols-2 gap-4">
+				<div class="px-3">
+					<label for="age"
+						class="block text-sm font-medium text-gray-700 mb-1">Age:</label>
+					<input type="number" id="age" name="age" required
+						class="w-full px-4 py-1 rounded-lg border border-gray-300"
+						value="${user.age}">
+				</div>
+				<div class="px-3">
+					<label for="gender"
+						class="block text-sm font-medium text-gray-700 mb-1">Gender:</label>
+					<select id="gender" name="gender" required
+						class="w-full px-4 py-1 rounded-lg border border-gray-300"
+						value="${user.gender}">
+						<option value="">Select Gender</option>
+						<option value="male">Male</option>
+						<option value="female">Female</option>
+					</select>
+				</div>
+			</div>
+			
 
-    <script>
+			<div class="grid grid-cols-2 gap-4">
+				<div class="px-3">
+					<label for="height">Height:</label> <input type="number"
+						id="height" name="height" required
+						class="w-full px-4 py-1 rounded-lg border border-gray-300"
+						value="${user.height}">
+				</div>
+				<div class="px-3">
+					<label for="weight">Weight</label> <input type="number" id="weight"
+						name="weight" required
+						class="w-full px-4 py-1 rounded-lg border border-gray-300"
+						value="${user.weight}">
+				</div>
+			</div>
+
+			<div class="grid grid-cols-2 gap-4">
+				<div class="px-3">
+					<label for="preference"
+						class="block text-sm font-medium text-gray-700 mb-1">Preference:</label>
+					<select id="preference" name="preference" required
+						class="w-full px-4 py-1 rounded-lg border border-gray-300"
+						>
+						<option value="">Select Preference</option>
+						<option value="Gain Weight">Gain Weight</option>
+						<option value="Lose Weight">Lose Weight</option>
+					</select>
+				</div>
+				<div class="px-3">
+
+					<%
+					DiseaseDAO dao = new DiseaseDAO();
+					ArrayList<Disease> diseaseList = dao.get();
+					%>
+					<label for="disease_id"
+						class="block text-sm font-medium text-gray-700 mb-1">Disease:</label>
+					<select id="disease_id" name="disease_id" required
+						class="w-full px-4 py-1 rounded-lg border border-gray-300">
+						<option value="">Select Disease</option>
+						<%
+						for (Disease dis : diseaseList) {
+						%>
+						<option value="<%=dis.getId()%>"><%=dis.getName()%>
+						</option>
+						<%
+						}
+						%>
+
+					</select>
+
+				</div>
+
+
+			</div>
+
+			<button type="submit"
+				class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+				Register</button>
+
+			<div class="switch">
+				Already have an account? <a href="javascript:void(0);"
+					onclick="showLogin()">Login</a>
+			</div>
+		</form>
+	</div>
+
+	<!-- Background Image -->
+	<div class="fixed -z-10 inset-0 overflow-hidden">
+		<img src="${pageContext.request.contextPath}/loginbg.png"
+			alt="Background" class="w-full h-full object-cover" />
+	</div>
+
+	<script>
 
     document.addEventListener('DOMContentLoaded', function () {
        const loginTab = document.getElementById('login-tab');

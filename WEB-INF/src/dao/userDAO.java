@@ -6,6 +6,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import model.users;
+import model.Disease;
+
 import util.DBConnection;
 
 public class userDAO {
@@ -17,18 +19,19 @@ public class userDAO {
         boolean flag = false;
         try {
             com = DBConnection.getConnection();
-            String sql = "INSERT INTO users(name,email,password,age,gender,height,weight,preference_id,disease_id,role) VALUES (?,?,?,?,?,?,?,?,?,?)";
+            String sql = "INSERT INTO users(name,email,password,age,gender,height,weight,disease_id,preference,goals) VALUES (?,?,?,?,?,?,?,?,?,?)";
             ps = com.prepareStatement(sql);
             ps.setString(1, use.getName());
-            ps.setString(2,use.getEmail());
-            ps.setString(3,use.getPassword());
+            ps.setString(2, use.getEmail());
+            ps.setString(3, use.getPassword());
             ps.setInt(4, use.getAge());
-            ps.setString(5,use.getGender());
+            ps.setString(5, use.getGender());
             ps.setDouble(6, use.getHeight());
             ps.setDouble(7, use.getWeight());
-            ps.setInt(8, use.getPreference_id());
-            ps.setInt(9, use.getDisease_id());
-            ps.setString(10,use.getRole());
+            ps.setInt(8, use.getDisease_id());
+            ps.setString(9, use.getPreference());
+            ps.setInt(10, use.getGoals());
+
             
             int row = ps.executeUpdate();
             flag = row > 0;
@@ -42,7 +45,7 @@ public class userDAO {
     	users use = null;
         try {
             com = DBConnection.getConnection();
-            String sql = "SELECT * FROM users WHERE id = ?";
+            String sql = "SELECT * FROM users";
             ps = com.prepareStatement(sql);
             ps.setString(1, id);
             rs = ps.executeQuery();
@@ -56,9 +59,8 @@ public class userDAO {
             	use.setGender(rs.getString("gender"));
             	use.setHeight(rs.getDouble("height"));
             	use.setWeight(rs.getDouble("weight"));
-            	use.setPreference_id(rs.getInt("preference_id"));
             	use.setDisease_id(rs.getInt("disease_id"));
-            	use.setRole(rs.getString("role"));
+            	use.setGoals(rs.getInt("goals"));
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -83,9 +85,10 @@ public class userDAO {
             	use.setGender(rs.getString("gender"));
             	use.setHeight(rs.getDouble("height"));
             	use.setWeight(rs.getDouble("weight"));
-            	use.setPreference_id(rs.getInt("preference_id"));
             	use.setDisease_id(rs.getInt("disease_id"));
-            	use.setRole(rs.getString("role"));
+            	use.setPreference(rs.getString("preference"));
+            	use.setGoals(rs.getInt("goals"));
+
                 list.add(use);
             }
         } catch (Exception e) {
@@ -111,19 +114,19 @@ public class userDAO {
 	        try {
 	            com = DBConnection.getConnection();
 	            System.out.println("Database connection in edit Method");
-	            String sql = "Update users set name=? email=? password=? age=? gender=? height=? weight=? preference_id=? disease_id=? role=? where id=?";
+	            String sql = "Update users set name=? email=? password=? age=? gender=? height=? weight=? disease_id=?  preference_id=? goals=? where id=?";
 	            ps = com.prepareStatement(sql);
 	            ps.setString(1, use.getName());
-	            ps.setString(2,use.getEmail());
-	            ps.setString(3,use.getPassword());
+	            ps.setString(2, use.getEmail());
+	            ps.setString(3, use.getPassword());
 	            ps.setInt(4, use.getAge());
-	            ps.setString(5,use.getGender());
+	            ps.setString(5, use.getGender());
 	            ps.setDouble(6, use.getHeight());
 	            ps.setDouble(7, use.getWeight());
-	            ps.setInt(8, use.getPreference_id());
-	            ps.setInt(9, use.getDisease_id());
-	            ps.setString(10,use.getRole());
-	            ps.setString(11, use.getId() + ""); //+"" string pyaung ///  ps.setString(4, String.valueOf(stu.getId()));
+	            ps.setInt(8, use.getDisease_id());
+	            ps.setString(9, use.getPreference());  // preference column
+	            ps.setInt(10, use.getGoals());
+	            ps.setInt(11, use.getId()); //+"" string pyaung ///  ps.setString(4, String.valueOf(stu.getId()));
 	            int row = ps.executeUpdate();
 	            flag = row > 0;
 	        } catch (Exception e) {
@@ -149,4 +152,5 @@ public class userDAO {
 	        } 
 	        return flag;
 	}
+ 	
 }

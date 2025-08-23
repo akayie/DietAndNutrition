@@ -1,5 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ page import="java.util.*, model.*,dao.*"%>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,9 +75,9 @@
                 <th>Gender</th>
                 <th>Height</th>
                 <th>Weight</th>
+                <th>Goals</th>
                 <th>Preference</th>
                 <th>Disease</th>
-                <th>Role</th>
                 <th>Action</th>
               </tr>
             </thead>
@@ -90,9 +92,11 @@
         <td>${user.gender}</td>
         <td>${user.height}</td>
         <td>${user.weight}</td>
-        <td>${user.preference_id}</td>
-        <td>${user.disease_id}</td>
-        <td>${user.role}</td>
+         <td>${user.goals}</td>
+        <td>${user.preference}</td>
+        	
+        <td>${disease_name}</td>
+        
         
         <td>
             <a href="${pageContext.request.contextPath}/UserController?action=EDIT&id=${user.id}" 

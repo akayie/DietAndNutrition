@@ -63,7 +63,7 @@
             <a href="${pageContext.request.contextPath}/EnergyfoodController?action=list" class="btn btn-primary">Back</a>
           </div>
 
-          <form action="${pageContext.request.contextPath}/EnergyfoodController" method="POST" enctype="multipart/form-data">
+          <form action="${pageContext.request.contextPath}/EnergyfoodController" method="POST"  enctype="multipart/form-data">
             <input type="hidden" name="id" value="${food.id}">
 
             <div class="mb-3">
