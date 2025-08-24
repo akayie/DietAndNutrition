@@ -57,9 +57,7 @@ public class userController extends HttpServlet {
 		String weight = request.getParameter("weight" );
 		
 		String disease_id = request.getParameter("disease_id" );
-		String preference = request.getParameter("preference");
-		String goals = request.getParameter("goals");
-
+		
 		System.out.println(email);
 		System.out.println(password);
 		System.out.println(weight);
@@ -77,8 +75,6 @@ public class userController extends HttpServlet {
 		use.setHeight(Double.parseDouble(height));
 		use.setWeight(Double.parseDouble(weight));
 		use.setDisease_id(Integer.parseInt(disease_id));
-		use.setPreference(preference);
-		use.setGoals(Integer.parseInt(goals));
 		
 		DiseaseDAO ddao = new DiseaseDAO(); 
 		if (id == null || id.trim().isEmpty()) {
@@ -119,4 +115,6 @@ public class userController extends HttpServlet {
 		RequestDispatcher dispatcher = request.getRequestDispatcher("/view/admin/userList.jsp");
 		dispatcher.forward(request, response);
 	}
+	
+	  
 }

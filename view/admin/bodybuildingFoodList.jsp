@@ -34,18 +34,14 @@
       <div class="text-center mb-4">
          <h5> ADMIN </h5>
         </div>
-        <a href="#">📊 Users</a>
-        <a href="#">📦 Diseases</a>
-        <a href="#">🧩 Preferences</a>
-        <a href="#">🛠 Meal Plans</a>
-        <a href="#">📚 Recommendations</a>
+        <a href="userList.jsp">📊 Users</a>
+        <a href="diseaseList.jsp">📦 Diseases</a>
+        <a href="energyFoodList.jsp">📄 Energy Foods</a>
         <hr style="border-top: 1px solid rgba(255,255,255,0.3)">
-        <a href="#">📄 Energy Foods</a>
-        <a href="#">📈 Body Building Foods</a>
-        <a href="#">📋 Protective Foods</a>
-        <a href="#">📁 Meal Plan Items</a>
-        <a href="#">👤 Intake Logs</a>
-        <a href="#">📚 Results</a>
+        <a href="bodybuildingFoodList.jsp">📈 Body Building Foods</a>
+        <a href="protectiveFoodList.jsp">📋 Protective Foods</a>
+        <a href="mealPlanitemList.jsp">🛠  Meal Plan Items</a>
+       
       </nav>
 
     <!-- Main Content -->
@@ -56,8 +52,8 @@
 
       <div class="card p-4 mt-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <h5 class="mb-0">All Category</h5>
-          <a href="category-create.jsp" class="btn btn-primary">Add Category</a>
+          <h5 class="mb-0">All Body Building Foods</h5>
+          <a href="bodybuildingFoodForm.jsp" class="btn btn-primary">Add BodyBuilding Food</a>
         </div>
 
         <!-- Table -->
@@ -97,6 +93,25 @@
 
             </tbody>
           </table>
+          		
+      <nav aria-label="Page navigation">
+  <ul class="pagination">
+    <li class="page-item ${currentPage == 1 ? 'disabled' : ''}">
+      <a class="page-link" href="${pageContext.request.contextPath}/BodyBuildingfoodController?action=LIST&page=${currentPage-1}">Previous</a>
+    </li>
+
+    <c:forEach begin="1" end="${noOfPages}" var="i">
+      <li class="page-item ${i == currentPage ? 'active' : ''}">
+        <a class="page-link" href="${pageContext.request.contextPath}/BodyBuildingfoodController?action=LIST&page=${i}">${i}</a>
+      </li>
+    </c:forEach>
+
+    <li class="page-item ${currentPage == noOfPages ? 'disabled' : ''}">
+      <a class="page-link" href="${pageContext.request.contextPath}/BodyBuildingfoodController?action=LIST&page=${currentPage+1}">Next</a>
+    </li>
+  </ul>
+</nav>
+	
         </div>
       </div>
     </main>

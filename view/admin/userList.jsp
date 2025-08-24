@@ -36,18 +36,14 @@
       <div class="text-center mb-4">
          <h5> ADMIN </h5>
         </div>
-        <a href="#">📊 Users</a>
-        <a href="#">📦 Diseases</a>
-        <a href="#">🧩 Preferences</a>
-        <a href="#">🛠 Meal Plans</a>
-        <a href="#">📚 Recommendations</a>
+        <a href="userList.jsp">📊 Users</a>
+        <a href="diseaseList.jsp">📦 Diseases</a>
+        <a href="energyFoodList.jsp">📄 Energy Foods</a>
         <hr style="border-top: 1px solid rgba(255,255,255,0.3)">
-        <a href="#">📄 Energy Foods</a>
-        <a href="#">📈 Body Building Foods</a>
-        <a href="#">📋 Protective Foods</a>
-        <a href="#">📁 Meal Plan Items</a>
-        <a href="#">👤 Intake Logs</a>
-        <a href="#">📚 Results</a>
+        <a href="bodybuildingFoodList.jsp">📈 Body Building Foods</a>
+        <a href="protectiveFoodList.jsp">📋 Protective Foods</a>
+        <a href="mealPlanitemList.jsp">🛠  Meal Plan Items</a>
+       
       </nav>
 
     <!-- Main Content -->
@@ -59,7 +55,7 @@
       <div class="card p-4 mt-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h5 class="mb-0">All Users</h5>
-          <a href="/frontend/userLogin.jsp" class="btn btn-primary">Add Category</a>
+          <a href="userLogin.jsp" class="btn btn-primary">Add User</a>
         </div>
 
         <!-- Table -->
@@ -75,8 +71,7 @@
                 <th>Gender</th>
                 <th>Height</th>
                 <th>Weight</th>
-                <th>Goals</th>
-                <th>Preference</th>
+
                 <th>Disease</th>
                 <th>Action</th>
               </tr>
@@ -92,8 +87,7 @@
         <td>${user.gender}</td>
         <td>${user.height}</td>
         <td>${user.weight}</td>
-         <td>${user.goals}</td>
-        <td>${user.preference}</td>
+
         	
         <td>${disease_name}</td>
         

@@ -15,6 +15,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.Part;
 
 import dao.ProtectiveFoodDAO;
+import model.Preference;
 import model.ProtectiveFood;
 
 @WebServlet("/ProtectivefoodController")
@@ -116,12 +117,33 @@ public class protectivefoodController extends HttpServlet {
 	    ListProtectivefood(request, response);
 	}
 
-
 	private void ListProtectivefood(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		ArrayList<ProtectiveFood> list = prdao.get();
-		request.setAttribute("protectiveFoodList", list);
-		RequestDispatcher dispatcher = request.getRequestDispatcher("/view/admin/protectiveFoodList.jsp");
-		dispatcher.forward(request, response);
+	        throws ServletException, IOException {
+
+	    int page = 1;
+	    int recordsPerPage = 3; // change as needed
+
+	    if (request.getParameter("page") != null) {
+	        page = Integer.parseInt(request.getParameter("page"));
+	    }
+
+	    int start = (page - 1) * recordsPerPage;
+
+	    // Fetch paginated records from DAO
+	    ArrayList<ProtectiveFood> list = prdao.getPaginated(start, recordsPerPage);
+
+	    // Get total number of records for pagination
+	    int noOfRecords = prdao.getNoOfRecords();
+	    int noOfPages = (int) Math.ceil(noOfRecords * 1.0 / recordsPerPage);
+
+	    // Set attributes for JSP
+	    request.setAttribute("protectiveFoodList", list);
+	    request.setAttribute("noOfPages", noOfPages);
+	    request.setAttribute("currentPage", page);
+
+	    RequestDispatcher dispatcher = request.getRequestDispatcher("/view/admin/protectiveFoodList.jsp");
+	    dispatcher.forward(request, response);
 	}
+
+	
 }

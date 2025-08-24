@@ -141,5 +141,90 @@ public class mealPlanItemDAO {
 	        } 
 	        return flag;
 	}
+
+
  	
+ // mealPlanItemDAO.java
+ 	public ArrayList<mealPlanItem> getByDisease(int diseaseId) {
+ 	    ArrayList<mealPlanItem> list = new ArrayList<>();
+ 	    Connection con = null;
+ 	    PreparedStatement ps = null;
+ 	    ResultSet rs = null;
+
+ 	    try {
+ 	        con = DBConnection.getConnection();
+ 	        String sql = "SELECT * FROM meal_plan_items WHERE disease_id=?";
+ 	        ps = con.prepareStatement(sql);
+ 	        ps.setInt(1, diseaseId);
+ 	        rs = ps.executeQuery();
+
+ 	        while (rs.next()) {
+ 	            mealPlanItem m = new mealPlanItem();
+ 	            m.setId(rs.getInt("id"));
+ 	            m.setDisease_id(rs.getInt("disease_id"));
+ 	            m.setEnergyFood_id(rs.getInt("energy_food_id"));
+ 	            m.setBodyBuildingFood_id(rs.getInt("bodybuilding_food_id"));
+ 	            m.setProtectiveFood_id(rs.getInt("protective_Food_id"));
+ 	            m.setMeal_time(rs.getString("meal_time"));
+ 	            m.setNote(rs.getString("note"));
+ 	            list.add(m);
+ 	        }
+ 	    } catch (Exception e) {
+ 	        e.printStackTrace();
+ 	    } finally {
+ 	        try {
+ 	            if (rs != null) rs.close();
+ 	            if (ps != null) ps.close();
+ 	            if (con != null) con.close();
+ 	        } catch (Exception e) { e.printStackTrace(); }
+ 	    }
+ 	    return list;
+ 	}
+
+
+ 	public int getCountByType(String mealType, int diseaseId) {
+ 	    int count = 0;
+ 	    try {
+            com = DBConnection.getConnection();
+ 	        String sql = "SELECT COUNT(*) FROM meal_plan_items WHERE meal_time = ? AND disease_id = ?";
+ 	        PreparedStatement ps = com.prepareStatement(sql);
+ 	        ps.setString(1, mealType);
+ 	        ps.setInt(2, diseaseId);
+ 	        ResultSet rs = ps.executeQuery();
+ 	        if(rs.next()) {
+ 	            count = rs.getInt(1);
+ 	        }
+ 	    } catch(Exception e) {
+ 	        e.printStackTrace();
+ 	    }
+ 	    return count;
+ 	}
+ 	  public boolean logMeal(int userId, int mealItemId, String mealType) {
+ 	        try {
+ 	            com = DBConnection.getConnection();
+
+ 	            // Check for existing log to prevent duplicate entries
+ 	            String checkSql = "SELECT COUNT(*) FROM intake_log WHERE user_id = ? AND meal_item_id = ? AND log_date = CURDATE()";
+ 	            PreparedStatement checkStmt = com.prepareStatement(checkSql);
+ 	            checkStmt.setInt(1, userId);
+ 	            checkStmt.setInt(2, mealItemId);
+ 	            ResultSet rs = checkStmt.executeQuery();
+
+ 	            if (rs.next() && rs.getInt(1) > 0) {
+ 	                return false; // Already logged today
+ 	            }
+
+ 	            // Insert new log
+ 	            String sql = "INSERT INTO intake_log (user_id, meal_item_id, meal_type, log_date) VALUES (?, ?, ?, CURDATE())";
+ 	            PreparedStatement ps = com.prepareStatement(sql);
+ 	            ps.setInt(1, userId);
+ 	            ps.setInt(2, mealItemId);
+ 	            ps.setString(3, mealType);
+ 	            return ps.executeUpdate() > 0;
+ 	        } catch(Exception e) {
+ 	            e.printStackTrace();
+ 	        }
+ 	        return false;
+ 	    }
+
 }

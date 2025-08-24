@@ -16,6 +16,7 @@ import javax.servlet.http.Part;
 
 import dao.BodyBuildingFoodDAO;
 import model.BodyBuildingFood;
+import model.EnergyFood;
 
 @WebServlet("/BodyBuildingfoodController")
 @MultipartConfig
@@ -111,11 +112,31 @@ public class bodybuildingfoodController extends HttpServlet {
 	}
 
 
+
 	private void ListBodyBuildingfood(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		ArrayList<BodyBuildingFood> list = bdao.get();
-		request.setAttribute("bodybuildingFoodList", list);
-		RequestDispatcher dispatcher = request.getRequestDispatcher("/view/admin/bodybuildingFoodList.jsp");
-		dispatcher.forward(request, response);
+	        throws ServletException, IOException {
+
+	    int page = 1;
+	    int recordsPerPage = 4; // change as needed
+
+	    if (request.getParameter("page") != null) {
+	        page = Integer.parseInt(request.getParameter("page"));
+	    }
+
+	    int start = (page - 1) * recordsPerPage;
+
+	    // Fetch paginated records from DAO
+	    ArrayList<BodyBuildingFood> list = bdao.getPaginated(start, recordsPerPage);
+
+	    // Get total number of records for pagination
+	    int noOfRecords = bdao.getNoOfRecords();
+	    int noOfPages = (int) Math.ceil(noOfRecords * 1.0 / recordsPerPage);
+
+	    // Set attributes for JSP
+	    request.setAttribute("bodybuildingFoodList", list);
+	    request.setAttribute("noOfPages", noOfPages);
+	    request.setAttribute("currentPage", page);
+	    RequestDispatcher dispatcher = request.getRequestDispatcher("/view/admin/bodybuildingFoodList.jsp");
+	    dispatcher.forward(request, response);
 	}
 }

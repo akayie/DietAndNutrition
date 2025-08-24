@@ -19,7 +19,7 @@ public class userDAO {
         boolean flag = false;
         try {
             com = DBConnection.getConnection();
-            String sql = "INSERT INTO users(name,email,password,age,gender,height,weight,disease_id,preference,goals) VALUES (?,?,?,?,?,?,?,?,?,?)";
+            String sql = "INSERT INTO users(name,email,password,age,gender,height,weight,disease_id) VALUES (?,?,?,?,?,?,?,?)";
             ps = com.prepareStatement(sql);
             ps.setString(1, use.getName());
             ps.setString(2, use.getEmail());
@@ -29,8 +29,6 @@ public class userDAO {
             ps.setDouble(6, use.getHeight());
             ps.setDouble(7, use.getWeight());
             ps.setInt(8, use.getDisease_id());
-            ps.setString(9, use.getPreference());
-            ps.setInt(10, use.getGoals());
 
             
             int row = ps.executeUpdate();
@@ -60,7 +58,6 @@ public class userDAO {
             	use.setHeight(rs.getDouble("height"));
             	use.setWeight(rs.getDouble("weight"));
             	use.setDisease_id(rs.getInt("disease_id"));
-            	use.setGoals(rs.getInt("goals"));
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -86,8 +83,6 @@ public class userDAO {
             	use.setHeight(rs.getDouble("height"));
             	use.setWeight(rs.getDouble("weight"));
             	use.setDisease_id(rs.getInt("disease_id"));
-            	use.setPreference(rs.getString("preference"));
-            	use.setGoals(rs.getInt("goals"));
 
                 list.add(use);
             }
@@ -114,7 +109,7 @@ public class userDAO {
 	        try {
 	            com = DBConnection.getConnection();
 	            System.out.println("Database connection in edit Method");
-	            String sql = "Update users set name=? email=? password=? age=? gender=? height=? weight=? disease_id=?  preference_id=? goals=? where id=?";
+	            String sql = "Update users set name=? email=? password=? age=? gender=? height=? weight=? disease_id=?   where id=?";
 	            ps = com.prepareStatement(sql);
 	            ps.setString(1, use.getName());
 	            ps.setString(2, use.getEmail());
@@ -124,9 +119,7 @@ public class userDAO {
 	            ps.setDouble(6, use.getHeight());
 	            ps.setDouble(7, use.getWeight());
 	            ps.setInt(8, use.getDisease_id());
-	            ps.setString(9, use.getPreference());  // preference column
-	            ps.setInt(10, use.getGoals());
-	            ps.setInt(11, use.getId()); //+"" string pyaung ///  ps.setString(4, String.valueOf(stu.getId()));
+	            ps.setInt(9, use.getId()); //+"" string pyaung ///  ps.setString(4, String.valueOf(stu.getId()));
 	            int row = ps.executeUpdate();
 	            flag = row > 0;
 	        } catch (Exception e) {
@@ -152,5 +145,31 @@ public class userDAO {
 	        } 
 	        return flag;
 	}
+ 	
+ 	public users checkin(String email,String password){
+	     users user =null;
+	    System.out.println("User login="+email+" Password"+password);
+	    try{
+	      com=DBConnection.getConnection();
+	      String sql= "select * from users where email=? and  password=?";
+	      ps=com.prepareStatement(sql);
+	      ps.setString(1, email);
+	      ps.setString(2, password);
+	      rs=ps.executeQuery();
+	      if(rs.next()){
+	        user=new users();
+	        user.setId(rs.getInt(1));
+	        user.setEmail(rs.getString("email"));
+	        user.setPassword(rs.getString("password"));
+	        user.setDisease_id(rs.getInt("disease_id"));
+	      }
+	      
+	    }catch(Exception e){
+	      e.printStackTrace();
+	    }
+	    return user;
+	  }
+
+
  	
 }

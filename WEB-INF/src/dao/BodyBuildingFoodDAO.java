@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import model.BodyBuildingFood;
+import model.EnergyFood;
 import util.DBConnection;
 
 public class BodyBuildingFoodDAO {
@@ -131,4 +132,53 @@ public class BodyBuildingFoodDAO {
     }
 
 
+    // Get paginated ProtectiveFood records
+      public ArrayList<BodyBuildingFood> getPaginated(int start, int total) {
+          ArrayList<BodyBuildingFood> list = new ArrayList<>();
+          String sql = "SELECT * FROM bodybuilding_foods LIMIT ? OFFSET ?";
+
+          try (Connection com = DBConnection.getConnection();
+               PreparedStatement ps = com.prepareStatement(sql)) {
+
+              ps.setInt(1, total);
+              ps.setInt(2, start);
+
+              try (ResultSet rs = ps.executeQuery()) {
+                  while (rs.next()) {
+                	  BodyBuildingFood bbf = new BodyBuildingFood();
+                	  bbf.setId(rs.getInt("id"));
+                	  bbf.setName(rs.getString("name"));
+                      bbf.setCalories(rs.getDouble("calories"));
+                      bbf.setProtein(rs.getDouble("protein"));
+                      bbf.setDescription(rs.getString("description"));
+                      bbf.setImage_path(rs.getString("image_path"));
+                      list.add(bbf);
+                  }
+              }
+
+          } catch (Exception e) {
+              e.printStackTrace();
+          }
+          return list;
+      }
+
+      // Count total records for ProtectiveFood
+      public int getNoOfRecords() {
+          int total = 0;
+          String sql = "SELECT COUNT(*) FROM bodybuilding_foods";
+
+          try (Connection com = DBConnection.getConnection();
+               PreparedStatement ps = com.prepareStatement(sql);
+               ResultSet rs = ps.executeQuery()) {
+
+              if (rs.next()) {
+                  total = rs.getInt(1);
+              }
+
+          } catch (SQLException e) {
+              e.printStackTrace();
+          }
+          return total;
+      }
+      
 }

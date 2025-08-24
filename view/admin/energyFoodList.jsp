@@ -34,18 +34,14 @@
       <div class="text-center mb-4">
          <h5> ADMIN </h5>
         </div>
-        <a href="#">📊 Users</a>
-        <a href="#">📦 Diseases</a>
-        <a href="#">🧩 Preferences</a>
-        <a href="#">🛠 Meal Plans</a>
-        <a href="#">📚 Recommendations</a>
+        <a href="userList.jsp">📊 Users</a>
+        <a href="diseaseList.jsp">📦 Diseases</a>
+        <a href="energyFoodList.jsp">📄 Energy Foods</a>
         <hr style="border-top: 1px solid rgba(255,255,255,0.3)">
-        <a href="#">📄 Energy Foods</a>
-        <a href="#">📈 Body Building Foods</a>
-        <a href="#">📋 Protective Foods</a>
-        <a href="#">📁 Meal Plan Items</a>
-        <a href="#">👤 Intake Logs</a>
-        <a href="#">📚 Results</a>
+        <a href="bodybuildingFoodList.jsp">📈 Body Building Foods</a>
+        <a href="protectiveFoodList.jsp">📋 Protective Foods</a>
+        <a href="mealPlanitemList.jsp">🛠  Meal Plan Items</a>
+       
       </nav>
 
     <!-- Main Content -->
@@ -101,16 +97,25 @@
 
             </tbody>
           </table>
-          <!-- Pagination -->
-<nav>
-  <ul class="pagination justify-content-center">
+				
+      <nav aria-label="Page navigation">
+  <ul class="pagination">
+    <li class="page-item ${currentPage == 1 ? 'disabled' : ''}">
+      <a class="page-link" href="${pageContext.request.contextPath}/EnergyfoodController?action=LIST&page=${currentPage-1}">Previous</a>
+    </li>
+
     <c:forEach begin="1" end="${noOfPages}" var="i">
       <li class="page-item ${i == currentPage ? 'active' : ''}">
-        <a class="page-link" href="EnergyfoodController?page=${i}">${i}</a>
+        <a class="page-link" href="${pageContext.request.contextPath}/EnergyfoodController?action=LIST&page=${i}">${i}</a>
       </li>
     </c:forEach>
+
+    <li class="page-item ${currentPage == noOfPages ? 'disabled' : ''}">
+      <a class="page-link" href="${pageContext.request.contextPath}/EnergyfoodController?action=LIST&page=${currentPage+1}">Next</a>
+    </li>
   </ul>
 </nav>
+				          
         </div>
       </div>
     </main>

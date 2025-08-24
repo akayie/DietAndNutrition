@@ -11,9 +11,7 @@ public class users {
 	private String gender;
 	private double  height;
 	private double weight;
-	private String  preference;
 	private int disease_id;
-	private int goals;
 
 	public int getId() {
 		return id;
@@ -63,12 +61,7 @@ public class users {
 	public void setWeight(double weight) {
 		this.weight = weight;
 	}
-	public String getPreference() {
-		return preference;
-	}
-	public void setPreference(String preference) {
-	    this.preference = preference;
-	}
+
 
 	public int getDisease_id() {
 		return disease_id;
@@ -77,13 +70,6 @@ public class users {
 		this.disease_id = disease_id;
 	}
 	
-
-	public int getGoals() {
-		return goals;
-	}
-	public void setGoals(int goals) {
-		this.goals = goals;
-	}
 	
 
 	

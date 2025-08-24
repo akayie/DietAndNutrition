@@ -113,13 +113,40 @@ public class energyfoodController extends HttpServlet {
 
 	    ListEnergyfood(request, response);
 	}
-
-
 	private void ListEnergyfood(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		ArrayList<EnergyFood> list = edao.get();
-		request.setAttribute("energyFoodList", list);
-		RequestDispatcher dispatcher = request.getRequestDispatcher("/view/admin/energyFoodList.jsp");
-		dispatcher.forward(request, response);
+	        throws ServletException, IOException {
+
+	    int page = 1;
+	    int recordsPerPage = 4; // change as needed
+
+	    if (request.getParameter("page") != null) {
+	        page = Integer.parseInt(request.getParameter("page"));
+	    }
+
+	    int start = (page - 1) * recordsPerPage;
+
+	    // Fetch paginated records from DAO
+	    ArrayList<EnergyFood> list = edao.getPaginated(start, recordsPerPage);
+
+	    // Get total number of records for pagination
+	    int noOfRecords = edao.getNoOfRecords();
+	    int noOfPages = (int) Math.ceil(noOfRecords * 1.0 / recordsPerPage);
+
+	    // Set attributes for JSP
+	    request.setAttribute("energyFoodList", list);
+	    request.setAttribute("noOfPages", noOfPages);
+	    request.setAttribute("currentPage", page);
+
+	    RequestDispatcher dispatcher = request.getRequestDispatcher("/view/admin/energyFoodList.jsp");
+	    dispatcher.forward(request, response);
+	    
 	}
+//
+//	private void ListEnergyfood(HttpServletRequest request, HttpServletResponse response)
+//			throws ServletException, IOException {
+//		ArrayList<EnergyFood> list = edao.get();
+//		request.setAttribute("energyFoodList", list);
+//		RequestDispatcher dispatcher = request.getRequestDispatcher("/view/admin/energyFoodList.jsp");
+//		dispatcher.forward(request, response);
+//	}
 }

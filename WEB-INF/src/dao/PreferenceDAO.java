@@ -112,4 +112,41 @@ public class PreferenceDAO {
 	        } 
 	        return flag;
 	}
+
+//Get paginated preferences
+public ArrayList<Preference> get(int start, int total) {
+ ArrayList<Preference> list = new ArrayList<>();
+ try (Connection com = DBConnection.getConnection()) {
+     String sql = "SELECT * FROM Preference LIMIT ? OFFSET ?";
+     ps = com.prepareStatement(sql);
+     ps.setInt(1, total);  // number of records per page
+     ps.setInt(2, start);  // offset
+     rs = ps.executeQuery();
+     while (rs.next()) {
+         Preference pre = new Preference();
+         pre.setId(rs.getInt("id"));
+         pre.setName(rs.getString("name"));
+         list.add(pre);
+     }
+ } catch (Exception e) {
+     e.printStackTrace();
+ }
+ return list;
+}
+
+//Count total records
+public int getTotalRecords() {
+ int total = 0;
+ try (Connection com = DBConnection.getConnection()) {
+     String sql = "SELECT COUNT(*) FROM Preference";
+     ps = com.prepareStatement(sql);
+     rs = ps.executeQuery();
+     if (rs.next()) {
+         total = rs.getInt(1);
+     }
+ } catch (SQLException e) {
+     e.printStackTrace();
+ }
+ return total;
+}
 }

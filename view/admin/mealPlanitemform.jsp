@@ -50,14 +50,14 @@ body {
 				<div class="text-center mb-4">
 					<h5>ADMIN</h5>
 				</div>
-				<a href="#">📊 Users</a> <a href="#">📦 Diseases</a> <a href="#">🧩
-					Preferences</a> <a href="#">🛠 Meal Plans</a> <a href="#">📚
-					Recommendations</a>
-				<hr style="border-top: 1px solid rgba(255, 255, 255, 0.3)">
-				<a href="#">📄 Energy Foods</a> <a href="#">📈 Body Building
-					Foods</a> <a href="#">📋 Protective Foods</a> <a href="#">📁 Meal
-					Plan Items</a> <a href="#">👤 Intake Logs</a> <a href="#">📚
-					Results</a>
+				<a href="userList.jsp">📊 Users</a>
+        <a href="diseaseList.jsp">📦 Diseases</a>
+        <a href="energyFoodList.jsp">📄 Energy Foods</a>
+        <hr style="border-top: 1px solid rgba(255,255,255,0.3)">
+        <a href="bodybuildingFoodList.jsp">📈 Body Building Foods</a>
+        <a href="protectiveFoodList.jsp">📋 Protective Foods</a>
+        <a href="mealPlanitemList.jsp">🛠  Meal Plan Items</a>
+       
 			</nav>
 
 			<!-- Main Content -->

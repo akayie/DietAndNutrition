@@ -72,10 +72,26 @@ public class preferenceController extends HttpServlet {
 	}
 
 	private void ListPreference(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		ArrayList<Preference> list = pdao.get();
-		request.setAttribute("preferenceList", list);
-		RequestDispatcher dispatcher = request.getRequestDispatcher("/view/admin/preferenceList.jsp");
-		dispatcher.forward(request, response);
+	        throws ServletException, IOException {
+
+	    int page = 1;
+	    int recordsPerPage = 5; // change as needed
+
+	    if (request.getParameter("page") != null) {
+	        page = Integer.parseInt(request.getParameter("page"));
+	    }
+
+	    int start = (page - 1) * recordsPerPage;
+
+	    ArrayList<Preference> list = pdao.get(start, recordsPerPage);
+	    int noOfRecords = pdao.getTotalRecords();
+	    int noOfPages = (int) Math.ceil(noOfRecords * 1.0 / recordsPerPage);
+
+	    request.setAttribute("preferenceList", list);
+	    request.setAttribute("noOfPages", noOfPages);
+	    request.setAttribute("currentPage", page);
+
+	    RequestDispatcher dispatcher = request.getRequestDispatcher("/view/admin/preferenceList.jsp");
+	    dispatcher.forward(request, response);
 	}
 }

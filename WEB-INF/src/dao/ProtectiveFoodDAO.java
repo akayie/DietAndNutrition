@@ -5,6 +5,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+
+import model.Preference;
 import model.ProtectiveFood;
 import util.DBConnection;
 
@@ -143,4 +145,55 @@ public class ProtectiveFoodDAO {
     }
 
 
+  // Get paginated ProtectiveFood records
+    public ArrayList<ProtectiveFood> getPaginated(int start, int total) {
+        ArrayList<ProtectiveFood> list = new ArrayList<>();
+        String sql = "SELECT * FROM protective_foods LIMIT ? OFFSET ?";
+
+        try (Connection com = DBConnection.getConnection();
+             PreparedStatement ps = com.prepareStatement(sql)) {
+
+            ps.setInt(1, total);
+            ps.setInt(2, start);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    ProtectiveFood pro = new ProtectiveFood();
+                    pro.setId(rs.getInt("id"));
+                    pro.setName(rs.getString("name"));
+                    pro.setCalories(rs.getDouble("calories"));
+                    pro.setFiber(rs.getDouble("fiber"));
+                    pro.setSugar(rs.getDouble("sugar"));
+                    pro.setVitamin(rs.getString("vitamin"));
+                    pro.setMinerals(rs.getString("minerals"));
+                    pro.setDescription(rs.getString("description"));
+                    pro.setImage_path(rs.getString("image_path"));
+                    list.add(pro);
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+    // Count total records for ProtectiveFood
+    public int getNoOfRecords() {
+        int total = 0;
+        String sql = "SELECT COUNT(*) FROM protective_foods";
+
+        try (Connection com = DBConnection.getConnection();
+             PreparedStatement ps = com.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            if (rs.next()) {
+                total = rs.getInt(1);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return total;
+    }
 }
