@@ -34,26 +34,25 @@
       <div class="text-center mb-4">
          <h5> ADMIN </h5>
         </div>
-        <a href="userList.jsp">📊 Users</a>
-        <a href="diseaseList.jsp">📦 Diseases</a>
-        <a href="energyFoodList.jsp">📄 Energy Foods</a>
+        		<a href="userList.jsp">📊 Users</a>
+        <a href="view/admin/diseaseList.jsp">📦 Diseases</a>
+        <a href="view/admin/energyFoodList.jsp">📄 Energy Foods</a>
         <hr style="border-top: 1px solid rgba(255,255,255,0.3)">
-        <a href="bodybuildingFoodList.jsp">📈 Body Building Foods</a>
-        <a href="protectiveFoodList.jsp">📋 Protective Foods</a>
-        <a href="mealPlanitemList.jsp">🛠  Meal Plan Items</a>
+        <a href="view/admin/bodybuildingFoodList.jsp">📈 Body Building Foods</a>
+        <a href="view/admin/protectiveFoodList.jsp">📋 Protective Foods</a>
+        <a href="view/admin/mealPlanitemList.jsp">🛠  Meal Plan Items</a>
        
       </nav>
 
     <!-- Main Content -->
     <main class="col-md-10 ms-sm-auto col-lg-10 content">
       <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Category List</h2>
+        <h2>Energy Food List</h2>
       </div>
 
       <div class="card p-4 mt-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <h5 class="mb-0">All Category</h5>
-          <a href="category-create.jsp" class="btn btn-primary">Add Category</a>
+          <h5 class="mb-0">All Energy Food List</h5>
         </div>
 
         <!-- Table -->

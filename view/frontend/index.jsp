@@ -662,11 +662,11 @@
                 <li><a href="#">Home</a></li>
                 <li><a href="view/frontend/mealplan.jsp">Meal Plan</a>
 </li>
-                <li><a href="result.jsp">Food Result</a></li>
+                <li><a href="view/frontend/result.jsp">Food Result</a></li>
                 <li>
                     <a href="#">Food▼</a>
                     <div class="dropdown-content">
-                        <a href="view/frontend/energyFood.jsp">Energy Foods</a>
+                        <a href="view/frontend/energyfood.jsp">Energy Foods</a>
                         <a href="view/frontend/bodybuilding.jsp">Body Building Foods</a>
                         <a href="view/frontend/protective.jsp">Protective Foods</a>
                     </div>
@@ -752,7 +752,7 @@
         <h2>Energy Foods</h2>
         <p>Energy foods are nutrient-rich foods containing complex carbohydrates, protein, healthy fats, vitamins, and minerals that provide sustained energy and support various bodily functions, helping to combat fatigue.</p>
       </div>
-      <button class="btn" onclick="location.href='energyfood.jsp'">See more</button>
+      <button class="btn" onclick="location.href='view/frontend/energyfood.jsp'">See more</button>
     </div>
 
     <!-- Body Building Foods -->
@@ -767,7 +767,7 @@
         <p>To build muscle, one should consume foods rich in essential nutrients, proteins, and vitamins. For example –
           eggs, fish, and various types of beans.</p>
       </div>
-      <button class="btn" onclick="location.href='bodybuilding.jsp'">See more</button>
+      <button class="btn" onclick="location.href='view/frontend/bodybuilding.jsp'">See more</button>
     </div>
 
     <!-- Protective Foods -->
@@ -782,7 +782,7 @@
         <h2>Protective Foods</h2>
         <p>Foods that keep the body healthy and help prevent diseases include fruits, vegetables, and low-fat foods.</p>
       </div>
-      <button class="btn" onclick="location.href='protective.jsp'">See more</button>
+      <button class="btn" onclick="location.href='view/frontend/protective.jsp'">See more</button>
     </div>
   </div>
 

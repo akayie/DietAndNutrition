@@ -120,6 +120,7 @@ System.out.println("IDD"+session.getAttribute("diseaseId"));
     String[] meals = {"breakfast", "lunch", "dinner"};
     for (String mealType : meals) {
 %>
+<form action="${pageContext.request.contextPath}/DietController" method="post">
     <div class="<%= mealType %>-container">
     <%
         for (mealPlanItem meal : mealMap.get(mealType)) {
@@ -130,21 +131,24 @@ System.out.println("IDD"+session.getAttribute("diseaseId"));
             BodyBuildingFood b = bdao.getBodyBuildingFood(String.valueOf(meal.getBodyBuildingFood_id()));
             ProtectiveFood p = pdao.getProtectiveFood(String.valueOf(meal.getProtectiveFood_id()));
             %>
+            
         <div class="card" data-id="<%= meal.getId() %>">
             <h3><%= mealType.substring(0, 1).toUpperCase() + mealType.substring(1) %></h3>
             <p>Energy: <%= e.getName() %></p>
             <p>Body Building: <%= b.getName() %></p>
             <p>Protective: <%= p.getName() %></p>
-            <div>
-                <a href="viewMeal.jsp?type=<%= mealType %>&id=<%= meal.getId() %>">View Details</a>
-                
-                <button class="taken-btn">Taken</button>
+            <div><button type="submit" name="status" value="eat" class="taken-btn">Taken</button>
+            
+                <button type="submit" name="status" value="skip" class="taken-btn">skip</button>
             </div>
+          <!-- <a href="viewMeal.jsp?type=<%= mealType %>&id=<%= meal.getId() %>">View Details</a> -->
+            
         </div>
     <%
         }
     %>
     </div>
+    </form>
 <%
     }
 %>

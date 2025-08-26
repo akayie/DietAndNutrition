@@ -13,14 +13,110 @@
       margin: 0;
       padding: 0;
     }
-    header {
-      background: #4caf50;
+    /* Navbar */
+    header nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 30px;
+      background: linear-gradient(to right, #4CAF50, #8BC34A);
       color: white;
-      text-align: center;
-      padding: 20px;
-      font-size: 24px;
-      font-weight: bold;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 6px 12px;
+      transition: color 0.3s, background 0.3s;
+      border-radius: 5px;
+    }
+
+    .nav-links a:hover {
+      color: #e8f5e9;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: white;
+      min-width: 180px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      border-radius: 6px;
+      padding: 5px 0;
+      z-index: 1000;
+    }
+
+    .dropdown-content li {
+      list-style: none;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 15px;
+      color: #333;
+      font-weight: 400;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f1f8e9;
+      color: #10B981;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Page Header */
+    .page-header {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--dark);
+      text-align: center;
+      margin: 2rem 0;
+      position: relative;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--tertiary));
+      border-radius: 2px;
+    }
+
     .container {
       width: 90%;
       max-width: 1000px;
@@ -91,9 +187,36 @@
   </style>
 </head>
 <body>
-  <header>
+ <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">NutriGuide</div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="mealplan.jsp">Meal Plan</a>
+</li>
+                <li><a href="result.jsp">Food Result</a></li>
+                <li>
+                    <a href="#">Food▼</a>
+                    <div class="dropdown-content">
+                        <a href="energyfood.jsp">Energy Foods</a>
+                        <a href="bodybuilding.jsp">Body Building Foods</a>
+                        <a href="protective.jsp">Protective Foods</a>
+                    </div>
+                </li>
+                <li>
+                    <a href="#">Account ▼</a>
+                    <div class="dropdown-content">
+                        <a href="userLogin.jsp">Login</a>
+                        <a href="user.jsp">Register</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+  <div>
     💪 Body Building Foods Results Page
-  </header>
+  </div>
 <%
     // DAO မှ DB ထဲက BodyBuilding Food List ရယူ
     BodyBuildingFoodDAO foodDao = new BodyBuildingFoodDAO();

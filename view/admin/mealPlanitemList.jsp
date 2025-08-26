@@ -60,7 +60,7 @@ table th, table td {
         <a href="diseaseList.jsp">📦 Diseases</a>
         <a href="energyFoodList.jsp">📄 Energy Foods</a>
         <hr style="border-top: 1px solid rgba(255,255,255,0.3)">
-        <a href="bodybuildingFoodList.jsp">📈 Body Building Foods</a>
+        <a href="view/admin/bodybuildingFoodList.jsp">📈 Body Building Foods</a>
         <a href="protectiveFoodList.jsp">📋 Protective Foods</a>
         <a href="mealPlanitemList.jsp">🛠  Meal Plan Items</a>
        

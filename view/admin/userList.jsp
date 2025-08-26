@@ -36,7 +36,7 @@
       <div class="text-center mb-4">
          <h5> ADMIN </h5>
         </div>
-        <a href="userList.jsp">📊 Users</a>
+     		<a href="userList.jsp">📊 Users</a>
         <a href="diseaseList.jsp">📦 Diseases</a>
         <a href="energyFoodList.jsp">📄 Energy Foods</a>
         <hr style="border-top: 1px solid rgba(255,255,255,0.3)">
@@ -55,7 +55,6 @@
       <div class="card p-4 mt-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h5 class="mb-0">All Users</h5>
-          <a href="userLogin.jsp" class="btn btn-primary">Add User</a>
         </div>
 
         <!-- Table -->
